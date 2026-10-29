@@ -1,6 +1,16 @@
 .. _Simonyi-Components-MTHexRot:
 
 #############################
-MTHexapods and MTRotator 
+MTHexapods and MTRotator
 #############################
 
+.. _MTHexRot-Standard-Procedures:
+
+Standard Procedures
+===================
+
+.. toctree::
+    :maxdepth: 1
+    :titlesonly:
+
+    MTHexRot/MTM2Hexapod-Warm-up
