@@ -12,7 +12,7 @@
 
 .. This is the label that can be used as for cross referencing this procedure.
 .. Recommended format is "Directory Name"-"Title Name"  -- Spaces should be replaced by hyphens.
-.. _MTHexRot-MTCamHexapod-Warm-up:
+.. _Daytime-Operations-MTCamHexapod-Warm-up:
 .. Each section should includes a label for cross referencing to a given area.
 .. Recommended format for all labels is "Title Name"-"Section Name" -- Spaces should be replaced by hyphens.
 .. To reference a label that isn't associated with an reST object such as a title or figure, you must include the link an explicit title using the syntax :ref:`link text <label-name>`.
@@ -29,7 +29,7 @@ Overview
 
 .. This section should provide a brief, top-level description of the procedure's purpose and utilization. Consider including the expected user and when the procedure will be performed.
 
-The Camera Hexapod warm-up prepares the camera support system for operation by warming up the grease inside the Camera Hexapod struts and lubricating the moving parts of the hardware.
+The Camera Hexapod warm-up prepares the camera support system for operation by warming up the grease inside the Camera Hexapod struts and lubricating parts of the hardware.
 The warm-up is executed by running `BLOCK-T4`_ through the Scheduler.
 
 BLOCK-T4 runs the :file:`warmup_hexapod.py` script, which moves the hexapod axis towards its maximum and minimum positions in discrete steps.
@@ -56,8 +56,8 @@ Precondition
 
 - LSSTCam is operational.
 - The MTHexapod:1 CSC is in ``ENABLED`` state.
-- The Scheduler is enabled to run :file:`maintel/scheduler/add_block.py`.
 - Camera Hexapod compensation mode does not need to be disabled manually: BLOCK-T4 disables it internally.
+- The MTQueue Scheduler is enabled to run :file:`maintel/scheduler/add_block.py`.
 
 .. warning::
 
@@ -89,10 +89,6 @@ Procedure Steps
 .. This section should include the procedure. There is no strict formatting or structure required for procedures. It is left to the authors to decide which format and structure is most relevant.
 .. In the case of more complicated procedures, more sophisticated methodologies may be appropriate, such as multiple section headings or a list of linked procedures to be performed in the specified order.
 .. For highly complicated procedures, consider breaking them into separate procedure. Some options are a high-level procedure with links, separating into smaller procedures or utilizing the reST ``include`` directive <https://docutils.sourceforge.io/docs/ref/rst/directives.html#include>.
-
-The Camera Hexapod warm-up is applied only along the **Z** axis.
-The warm-up routine is executed and then verified by moving the axis to its predefined verification position.
-If the verification fails, the routine retries (warm-up + verification) until it succeeds or reaches the maximum number of iterations defined in the BLOCK configuration.
 
 .. _MTCamHexapod-Warm-up-Execute-BLOCK-T4:
 
@@ -131,7 +127,7 @@ The script performs the following sequence automatically:
 #. Warms up the **Z axis**:
 
    - Moves from 0 to +5000 µm and then to -5000 µm (``max_position``), with an initial step size given by ``step_size``.
-   - Verifies the warm-up by moving the axis to ``max_verification_position``.
+   - Verifies the warm-up by moving the axis to the positive and negative ``max_verification_position``, which is 5000 µm in BLOCK-T4, and then back to 0.
    - If the verification fails, retries up to ``max_warmup_iterations`` times.
    - Returns the axes to 0.
 
@@ -140,15 +136,15 @@ The script performs the following sequence automatically:
 Monitor the Warm-up
 -------------------
 
-#. Monitor the warm-up process, including the verification steps, in the `MTHexapod LOVE dashboard`_.
+#. Monitor the `MTHexapod LOVE dashboard`_ to confirm the warm-up process.
 
-   .. figure:: ./_static/CamHex_warmup_LOVE.png
+   .. figure:: ./_static/camhex-warmup-love.png
       :name: CamHex-warmup-LOVE
       :alt: MTHexapod LOVE dashboard showing the Camera Hexapod warm-up sequence
       :width: 100%
       :align: center
 
-      Camera Hexapod warm-up sequence in the MTHexapod LOVE dashboard, with the Z axis showing the stepwise warm-up and the verification positions.
+      Camera Hexapod warm-up sequence in the MTHexapod LOVE dashboard, with the Z axis in blue showing the stepwise warm-up and the verification positions.
 
 #. Verify that the Z axis moves through its commanded range (positive and negative) and returns to 0.
 #. Check that the verification attempts complete without repeated failures.
