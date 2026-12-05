@@ -12,7 +12,7 @@
 
 .. This is the label that can be used as for cross referencing this procedure.
 .. Recommended format is "Directory Name"-"Title Name"  -- Spaces should be replaced by hyphens.
-.. _MTHexRot-MTM2Hexapod-Warm-up:
+.. _Daytime-Operations-MTM2Hexapod-Warm-up:
 .. Each section should includes a label for cross referencing to a given area.
 .. Recommended format for all labels is "Title Name"-"Section Name" -- Spaces should be replaced by hyphens.
 .. To reference a label that isn't associated with an reST object such as a title or figure, you must include the link an explicit title using the syntax :ref:`link text <label-name>`.
@@ -29,7 +29,7 @@ Overview
 
 .. This section should provide a brief, top-level description of the procedure's purpose and utilization. Consider including the expected user and when the procedure will be performed.
 
-The M2 Hexapod warm-up prepares the M2 support system for operation by warming up the grease inside the M2 Hexapod struts and lubricating the moving parts of the hardware.
+The M2 Hexapod warm-up prepares the M2 support system for operation by warming up the grease inside the M2 Hexapod struts and lubricating parts of the hardware.
 The warm-up is executed by running `BLOCK-T3`_ through the Scheduler.
 
 BLOCK-T3 runs the :file:`warmup_hexapod.py` script, which moves the hexapod axes towards their maximum and minimum positions in discrete steps.
@@ -56,8 +56,8 @@ Precondition
 .. If there is a different procedure that is critical before execution, carefully consider if it should be linked within this section or as part of the Procedure section below (or both).
 
 - The MTHexapod:2 CSC is in ``ENABLED`` state.
-- The Scheduler is enabled to run :file:`maintel/scheduler/add_block.py`.
 - M2 Hexapod compensation mode does not need to be disabled manually: BLOCK-T3 disables it internally.
+- The Scheduler is enabled to run :file:`maintel/scheduler/add_block.py`.
 
 .. note::
 
@@ -88,7 +88,7 @@ Procedure Steps
 .. For highly complicated procedures, consider breaking them into separate procedure. Some options are a high-level procedure with links, separating into smaller procedures or utilizing the reST ``include`` directive <https://docutils.sourceforge.io/docs/ref/rst/directives.html#include>.
 
 The M2 Hexapod warm-up is applied sequentially along the **Z, Y and X** axes, one at a time.
-For each axis, the warm-up routine is executed and then verified by moving the axis to its predefined verification position.
+For each axis, the warm-up routine is executed and then verified by moving the axis to its predefined maximum verification position.
 If the verification fails, the routine retries (warm-up + verification) until it succeeds or reaches the maximum number of iterations defined in the BLOCK configuration.
 
 .. _MTM2Hexapod-Warm-up-Execute-BLOCK-T3:
@@ -146,21 +146,21 @@ The script performs the following sequence automatically:
 #. Warms up the **Z axis**:
 
    - Moves from 0 to +5000 µm and then to -5000 µm (``max_position_z``), with an initial step size given by ``step_size_z``.
-   - Verifies the warm-up by moving the axis to ``max_verification_position_z``.
+   - Verifies the warm-up by moving the axis to the positive and negative ``max_verification_position_z``, and then back to 0.
    - If the verification fails, retries up to ``max_warmup_iterations_z`` times.
    - Returns the axes to 0.
 
 #. Warms up the **Y axis**:
 
-   - Moves from 0 to +3000 µm and then to -3000 µm, with an initial step size given by ``step_size_y``.
-   - Verifies the warm-up by moving the axis to ``max_verification_position_y``.
+   - Moves from 0 to +5500 µm and then to -5500 µm (``max_position_y``), with an initial step size given by ``step_size_y``.
+   - Verifies the warm-up by moving the axis to the positive and negative ``max_verification_position_y``, which depends on the TMA elevation, and then back to 0.
    - If the verification fails, retries up to ``max_warmup_iterations_y`` times.
    - Returns the axes to 0.
 
 #. Warms up the **X axis**:
 
-   - Moves from 0 to +3000 µm and then to -3000 µm, with an initial step size given by ``step_size_x``.
-   - Verifies the warm-up by moving the axis to ``max_verification_position_x``.
+   - Moves from 0 to +5500 µm and then to -5500 µm (``max_position_x``), with an initial step size given by ``step_size_x``.
+   - Verifies the warm-up by moving the axis to the positive and negative ``max_verification_position_x``, which depends on the TMA elevation, and then back to 0.
    - If the verification fails, retries up to ``max_warmup_iterations_x`` times.
    - Returns the axes to 0.
 
@@ -171,7 +171,7 @@ Monitor the Warm-up
 
 #. Monitor the warm-up process, including the verification steps, in the `MTHexapod LOVE dashboard`_.
 
-   .. figure:: ./_static/M2Hex_warmup_LOVE.png
+   .. figure:: ./_static/m2hex-warmup-love.png
       :name: M2Hex-warmup-LOVE
       :alt: MTHexapod LOVE dashboard showing the M2 Hexapod warm-up sequence
       :width: 100%
@@ -194,7 +194,7 @@ Troubleshooting
 
 .. If there is no content for this section, remove the indentation on the following line instead of deleting this sub-section.
 
-     No troubleshooting information is applicable to this procedure.
+..   No troubleshooting information is applicable to this procedure.
 
 - If an axis keeps failing after ``max_warmup_iterations`` attempts, rerun the warm-up using a **smaller** verification position for that axis.
 - The goal is not merely to make the script pass, but to ensure the hexapod is genuinely warmed up.
