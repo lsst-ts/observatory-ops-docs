@@ -24,7 +24,7 @@ The information provided below is based on the `LSST DM reStructuredText style g
 
 ReStructuredText is an *extensible* markup language used by `LSST`_.
 
-.. _LSST: http://lsst.org
+.. _LSST: https://rubinobservatory.org
 
 
 .. _Observatory-Operations-reST-Style-Reference-Guide-In-line-Text-Styling:
