@@ -44,9 +44,9 @@ AT Control Cabinet
    * - Outlet
      - Device
    * - 1
-     - Main Power Supply
+     - ATHexapod Controller
    * - 2
-     - Powerbar + Hexapod
+     - Main power supply + ATMCS/Pneumatics cRIO
 ..
 `Link to AT Control Cabinet PDU <http://aux-pdu-tcs.cp.lsst.org>`_
 
